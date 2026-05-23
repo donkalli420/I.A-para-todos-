@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IA para Todos 🌟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --sky: #e8f4ff;
+      --sun: #FFD166;
+      --coral: #FF6B6B;
+      --mint: #06D6A0;
+      --lavender: #9B5DE5;
+      --blue: #4A90E2;
+      --navy: #1a1a4e;
+      --card-shadow: 0 8px 32px rgba(74,144,226,0.13);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--sky);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ===== FLOATING SHAPES ===== */
+    .bg-shapes {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .shape {
+      position: absolute; border-radius: 50%; opacity: 0.13;
+      animation: floatShape 14s ease-in-out infinite;
+    }
+    .shape:nth-child(1){ width:320px; height:320px; background:var(--lavender); top:-80px; left:-80px; animation-duration:16s;}
+    .shape:nth-child(2){ width:200px; height:200px; background:var(--coral); top:30%; right:-60px; animation-duration:12s; animation-delay:-4s;}
+    .shape:nth-child(3){ width:160px; height:160px; background:var(--mint); bottom:10%; left:5%; animation-duration:18s; animation-delay:-8s;}
+    .shape:nth-child(4){ width:100px; height:100px; background:var(--sun); top:60%; right:20%; animation-duration:10s; animation-delay:-2s;}
+    @keyframes floatShape {
+      0%,100%{ transform: translateY(0) scale(1);}
+      50%{ transform: translateY(-28px) scale(1.06);}
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      position: relative; z-index: 10;
+      text-align: center;
+      padding: 56px 24px 32px;
+    }
+    .logo-badge {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: white; border-radius: 60px;
+      padding: 10px 28px; box-shadow: 0 4px 24px rgba(74,144,226,0.18);
+      margin-bottom: 24px; font-size: 1rem; font-weight: 700; color: var(--blue);
+      animation: popIn 0.7s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .logo-badge .dot { width:10px; height:10px; border-radius:50%; background:var(--mint); display:inline-block;}
+    h1 {
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      animation: slideUp 0.8s cubic-bezier(.34,1.56,.64,1) 0.1s both;
+    }
+    h1 span.highlight { color: var(--lavender); position: relative; display: inline-block; }
+    h1 span.highlight::after {
+      content:''; position: absolute; bottom: 0; left:0; right:0; height: 6px;
+      background: var(--sun); border-radius: 4px; z-index:-1;
+    }
+    .subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: #5a6080; margin-top: 14px; max-width: 600px; margin-inline: auto;
+      animation: slideUp 0.8s cubic-bezier(.34,1.56,.64,1) 0.2s both;
+      line-height: 1.6;
+    }
+
+    /* ===== AUDIENCE CARDS ===== */
+    .audience-section {
+      position: relative; z-index: 5;
+      display: flex; flex-wrap: wrap; justify-content: center;
+      gap: 20px; padding: 16px 24px 40px;
+      max-width: 900px; margin: 0 auto;
+    }
+    .audience-card {
+      background: white; border-radius: 28px; padding: 32px 28px;
+      flex: 1 1 260px; max-width: 340px;
+      box-shadow: var(--card-shadow);
+      text-align: center; cursor: pointer;
+      transition: transform 0.22s cubic-bezier(.34,1.56,.64,1), box-shadow 0.22s;
+      animation: popIn 0.7s cubic-bezier(.34,1.56,.64,1) both;
+      border: 3px solid transparent;
+    }
+    .audience-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 20px 60px rgba(74,144,226,0.2);}
+    .audience-card.active-card { border-color: var(--lavender); background: #f4eeff; }
+    .audience-card:nth-child(1){ animation-delay: 0.3s; }
+    .audience-card:nth-child(2){ animation-delay: 0.45s; }
+    .card-emoji { font-size: 3.5rem; margin-bottom: 10px; display: block; }
+    .card-title { font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+    .card-desc { font-size: 1rem; color: #7a84a0; line-height: 1.5; }
+
+    /* ===== MAIN LESSONS ===== */
+    main {
+      position: relative; z-index: 5;
+      max-width: 960px; margin: 0 auto; padding: 0 20px 60px;
+    }
+
+    .section-title {
+      font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800;
+      text-align: center; margin-bottom: 28px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+
+    .lessons-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px; margin-bottom: 48px;
+    }
+    .lesson-card {
+      background: white; border-radius: 24px; padding: 28px 24px;
+      box-shadow: var(--card-shadow); cursor: pointer;
+      transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), box-shadow 0.2s;
+      border-left: 6px solid var(--blue);
+      animation: slideUp 0.6s ease both;
+      position: relative; overflow: hidden;
+    }
+    .lesson-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(74,144,226,0.18); }
+    .lesson-card.color-coral { border-left-color: var(--coral); }
+    .lesson-card.color-mint  { border-left-color: var(--mint); }
+    .lesson-card.color-sun   { border-left-color: var(--sun); }
+    .lesson-card.color-lavender { border-left-color: var(--lavender); }
+    .lesson-number {
+      font-size: 0.8rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+      color: #a0a8c0; margin-bottom: 6px;
+    }
+    .lesson-icon { font-size: 2.2rem; margin-bottom: 10px; display:block; }
+    .lesson-title { font-family: 'Baloo 2', cursive; font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; }
+    .lesson-desc  { font-size: 0.97rem; color: #6a749a; line-height: 1.55; }
+    .lesson-tag {
+      display: inline-block; margin-top: 14px; padding: 4px 14px;
+      border-radius: 20px; font-size: 0.8rem; font-weight: 800; color: white;
+    }
+    .tag-blue{ background: var(--blue); }
+    .tag-coral{ background: var(--coral); }
+    .tag-mint{ background: var(--mint); }
+    .tag-lavender{ background: var(--lavender); }
+    .tag-sun{ background: #e6a800; }
+
+    /* ===== INTERACTIVE DEMO ===== */
+    .demo-section {
+      background: white; border-radius: 32px; padding: 40px 32px;
+      box-shadow: var(--card-shadow); margin-bottom: 48px;
+      text-align: center;
+    }
+    .demo-title { font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+    .demo-subtitle { color: #6a749a; font-size: 1.05rem; margin-bottom: 28px; }
+    .examples-row {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: center; margin-bottom: 20px;
+    }
+    .example-btn {
+      background: var(--sky); border: 2px solid #c5d7f0;
+      border-radius: 50px; padding: 10px 20px;
+      font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all 0.18s;
+      color: var(--navy);
+    }
+    .example-btn:hover { background: var(--lavender); color: white; border-color: var(--lavender); transform: scale(1.05); }
+    .chat-area {
+      display: flex; gap: 12px; max-width: 600px; margin: 0 auto 16px;
+    }
+    .chat-input {
+      flex: 1; padding: 14px 20px; border-radius: 50px;
+      border: 2.5px solid #c5d7f0; font-size: 1.05rem; font-family:'Nunito', sans-serif;
+      outline: none; transition: border-color 0.18s;
+      color: var(--navy);
+    }
+    .chat-input:focus { border-color: var(--lavender); }
+    .send-btn {
+      background: var(--lavender); color: white; border: none;
+      border-radius: 50px; padding: 14px 28px;
+      font-size: 1.05rem; font-weight: 800; font-family: 'Nunito', sans-serif;
+      cursor: pointer; transition: background 0.18s, transform 0.18s;
+    }
+    .send-btn:hover { background: #7c3bc9; transform: scale(1.06); }
+    .send-btn:disabled { background: #c5c5e0; cursor: default; transform:none; }
+
+    .response-bubble {
+      background: #f4eeff; border-radius: 20px; padding: 20px 24px;
+      max-width: 600px; margin: 0 auto; text-align: left;
+      font-size: 1.05rem; line-height: 1.7; display: none;
+      border-left: 5px solid var(--lavender);
+      animation: slideUp 0.4s ease both;
+    }
+    .response-bubble.visible { display: block; }
+    .bot-label { font-weight: 800; color: var(--lavender); font-size: 0.9rem; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .loading-dots span {
+      display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--lavender); margin: 0 3px;
+      animation: bounce 0.9s ease-in-out infinite;
+    }
+    .loading-dots span:nth-child(2){ animation-delay: 0.18s; }
+    .loading-dots span:nth-child(3){ animation-delay: 0.36s; }
+    @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+
+    /* ===== TIPS ===== */
+    .tips-section { margin-bottom: 48px; }
+    .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .tip-card {
+      background: white; border-radius: 20px; padding: 24px 20px;
+      box-shadow: var(--card-shadow); display: flex; align-items: flex-start; gap: 16px;
+    }
+    .tip-icon-wrap {
+      width: 52px; height: 52px; border-radius: 16px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.8rem; flex-shrink: 0;
+    }
+    .tip-body h4 { font-family: 'Baloo 2', cursive; font-size: 1.05rem; font-weight: 800; margin-bottom: 4px; }
+    .tip-body p { font-size: 0.93rem; color: #6a749a; line-height: 1.5; }
+
+    /* ===== GLOSSARY ===== */
+    .glossary-section { margin-bottom: 48px; }
+    .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .glossary-card {
+      background: white; border-radius: 18px; padding: 20px;
+      box-shadow: var(--card-shadow); text-align: center;
+      transition: transform 0.18s;
+    }
+    .glossary-card:hover { transform: translateY(-4px); }
+    .glossary-word { font-family: 'Baloo 2', cursive; font-size: 1.1rem; font-weight: 800; color: var(--lavender); }
+    .glossary-emoji { font-size: 2rem; display:block; margin: 6px 0; }
+    .glossary-meaning { font-size: 0.9rem; color: #6a749a; line-height: 1.5; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--navy); color: white; text-align: center;
+      padding: 32px 24px; position: relative; z-index: 5;
+      border-radius: 32px 32px 0 0;
+    }
+    footer p { opacity: 0.7; font-size: 0.95rem; margin-top: 6px; }
+    footer .footer-title { font-family: 'Baloo 2', cursive; font-size: 1.4rem; font-weight: 800; }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes popIn {
+      from { opacity:0; transform: scale(0.7); }
+      to   { opacity:1; transform: scale(1); }
+    }
+    @keyframes slideUp {
+      from { opacity:0; transform: translateY(30px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      header { padding: 40px 16px 20px; }
+      .chat-area { flex-direction: column; }
+      .send-btn { border-radius: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg-shapes">
+  <div class="shape"></div><div class="shape"></div>
+  <div class="shape"></div><div class="shape"></div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-badge">
+    <span class="dot"></span> Aprender com IA <span class="dot"></span>
+  </div>
+  <h1>Inteligência Artificial<br>para <span class="highlight">Todo Mundo</span> 🌟</h1>
+  <p class="subtitle">Um lugar simples, alegre e seguro para aprender como usar a IA no dia a dia — para crianças e para quem tem mais experiência de vida!</p>
+</header>
+
+<!-- AUDIENCE SELECTION -->
+<div class="audience-section">
+  <div class="audience-card" onclick="selectAudience('crianca')">
+    <span class="card-emoji">👧🧒</span>
+    <div class="card-title">Sou Criança</div>
+    <div class="card-desc">Tenho até 12 anos e quero aprender brincando!</div>
+  </div>
+  <div class="audience-card" onclick="selectAudience('idoso')">
+    <span class="card-emoji">👴👵</span>
+    <div class="card-title">Tenho Mais Experiência</div>
+    <div class="card-desc">Quero aprender no meu ritmo, com calma e segurança.</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- LESSONS -->
+  <div class="section-title">📚 Lições para Começar</div>
+  <div class="lessons-grid">
+    <div class="lesson-card color-lavender" style="animation-delay:0.1s">
+      <div class="lesson-number">Lição 1</div>
+      <span class="lesson-icon">🤖</span>
+      <div class="lesson-title">O que é a IA?</div>
+      <div class="lesson-desc">A Inteligência Artificial é como um assistente muito inteligente que vive no computador e pode ajudar você com muitas coisas!</div>
+      <span class="lesson-tag tag-lavender">Básico</span>
+    </div>
+    <div class="lesson-card color-coral" style="animation-delay:0.2s">
+      <div class="lesson-number">Lição 2</div>
+      <span class="lesson-icon">💬</span>
+      <div class="lesson-title">Como Conversar com a IA</div>
+      <div class="lesson-desc">Você pode escrever perguntas ou pedir ajuda em texto, como mandar uma mensagem para um amigo. Quanto mais detalhes, melhor a resposta!</div>
+      <span class="lesson-tag tag-coral">Básico</span>
+    </div>
+    <div class="lesson-card color-mint" style="animation-delay:0.3s">
+      <div class="lesson-number">Lição 3</div>
+      <span class="lesson-icon">🎨</span>
+      <div class="lesson-title">IA Pode Criar Arte</div>
+      <div class="lesson-desc">Algumas IAs conseguem desenhar e criar imagens a partir da sua descrição. Você pode pedir "um gato dançando no espaço"!</div>
+      <span class="lesson-tag tag-mint">Criativo</span>
+    </div>
+    <div class="lesson-card color-sun" style="animation-delay:0.4s">
+      <div class="lesson-number">Lição 4</div>
+      <span class="lesson-icon">🛡️</span>
+      <div class="lesson-title">Usando a IA com Segurança</div>
+      <div class="lesson-desc">A IA é uma ferramenta útil, mas nunca compartilhe dados pessoais como CPF, senha ou endereço com ela. Sempre peça ajuda a um adulto!</div>
+      <span class="lesson-tag tag-sun">Importante</span>
+    </div>
+    <div class="lesson-card color-blue" style="animation-delay:0.5s">
+      <div class="lesson-number">Lição 5</div>
+      <span class="lesson-icon">📖</span>
+      <div class="lesson-title">Aprendendo com a IA</div>
+      <div class="lesson-desc">Você pode pedir para a IA explicar qualquer assunto de forma simples, contar histórias, ajudar com receitas, ou ensinar palavras em outros idiomas!</div>
+      <span class="lesson-tag tag-blue">Explorar</span>
+    </div>
+    <div class="lesson-card color-lavender" style="animation-delay:0.6s">
+      <div class="lesson-number">Lição 6</div>
+      <span class="lesson-icon">🧠</span>
+      <div class="lesson-title">A IA Também Erra</div>
+      <div class="lesson-desc">A IA não é perfeita! Ela pode cometer erros. Por isso, sempre verifique informações importantes com fontes confiáveis, como médicos ou livros.</div>
+      <span class="lesson-tag tag-lavender">Atenção</span>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE DEMO -->
+  <div class="demo-section">
+    <div class="demo-title">🎮 Experimente Agora!</div>
+    <div class="demo-subtitle">Tente conversar com a IA aqui mesmo. Escolha um exemplo ou escreva sua própria pergunta:</div>
+
+    <div class="examples-row">
+      <button class="example-btn" onclick="fillExample('Me conte uma história sobre um dragão bonzinho')">🐉 Dragão Bonzinho</button>
+      <button class="example-btn" onclick="fillExample('Explique o que é a lua de forma simples')">🌙 O que é a lua?</button>
+      <button class="example-btn" onclick="fillExample('Me dê uma receita fácil de bolo de chocolate')">🍰 Receita de bolo</button>
+      <button class="example-btn" onclick="fillExample('Como posso dormir melhor?')">😴 Dormir melhor</button>
+    </div>
+
+    <div class="chat-area">
+      <input class="chat-input" id="chatInput" type="text" placeholder="Digite sua pergunta aqui..." maxlength="200"/>
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">Perguntar ✨</button>
+    </div>
+
+    <div class="response-bubble" id="responseBubble">
+      <div class="bot-label">🤖 Assistente IA</div>
+      <div id="responseText"></div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-section">
+    <div class="section-title">💡 Dicas de Ouro</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon-wrap" style="background:#fff0f0">🗣️</div>
+        <div class="tip-body">
+          <h4>Fale com clareza</h4>
+          <p>Quanto mais detalhada a sua pergunta, melhor será a resposta da IA.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon-wrap" style="background:#f0fff8">🔄</div>
+        <div class="tip-body">
+          <h4>Pode perguntar de novo</h4>
+          <p>Se não gostou da resposta, peça para a IA explicar de outra forma!</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon-wrap" style="background:#f4eeff">🔒</div>
+        <div class="tip-body">
+          <h4>Privacidade primeiro</h4>
+          <p>Nunca coloque seus dados pessoais, senhas ou informações privadas.</p>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon-wrap" style="background:#fffbea">✅</div>
+        <div class="tip-body">
+          <h4>Confirme as informações</h4>
+          <p>A IA pode errar. Cheque o que for importante com outras fontes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="glossary-section">
+    <div class="section-title">📖 Dicionário Fácil</div>
+    <div class="glossary-grid">
+      <div class="glossary-card">
+        <div class="glossary-word">Inteligência Artificial</div>
+        <span class="glossary-emoji">🤖</span>
+        <div class="glossary-meaning">Programa de computador que aprende e toma decisões como um ser humano.</div>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-word">Prompt</div>
+        <span class="glossary-emoji">💬</span>
+        <div class="glossary-meaning">A pergunta ou comando que você escreve para a IA. Como dar uma instrução!</div>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-word">Chatbot</div>
+        <span class="glossary-emoji">🗨️</span>
+        <div class="glossary-meaning">Um robô que conversa por texto ou voz, como um assistente virtual.</div>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-word">Algoritmo</div>
+        <span class="glossary-emoji">📋</span>
+        <div class="glossary-meaning">Lista de passos que o computador segue para resolver um problema.</div>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-word">Dados</div>
+        <span class="glossary-emoji">📊</span>
+        <div class="glossary-meaning">Informações usadas pela IA para aprender, como textos, fotos e números.</div>
+      </div>
+      <div class="glossary-card">
+        <div class="glossary-word">Modelo de IA</div>
+        <span class="glossary-emoji">🧩</span>
+        <div class="glossary-meaning">O "cérebro" da IA, treinado para executar tarefas específicas.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">🌟 IA para Todos</div>
+  <p>Aprender nunca foi tão acessível. Feito com carinho para crianças e idosos.</p>
+</footer>
+
+<script>
+  // Audience selection
+  function selectAudience(type) {
+    document.querySelectorAll('.audience-card').forEach(c => c.classList.remove('active-card'));
+    event.currentTarget.classList.add('active-card');
+    const msgs = {
+      crianca: '👧 Ótimo! Vamos aprender brincando! 🎉',
+      idoso: '👴 Bem-vindo! Vamos com calma e sem pressa. Você consegue! 💪'
+    };
+    setTimeout(() => alert(msgs[type]), 100);
+  }
+
+  // Fill example
+  function fillExample(text) {
+    document.getElementById('chatInput').value = text;
+    document.getElementById('chatInput').focus();
+  }
+
+  // Send message to Claude API
+  async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const bubble = document.getElementById('responseBubble');
+    const responseText = document.getElementById('responseText');
+    const sendBtn = document.getElementById('sendBtn');
+    const text = input.value.trim();
+    if (!text) return;
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Pensando...';
+    bubble.classList.add('visible');
+    responseText.innerHTML = '<div class="loading-dots"><span></span><span></span><span></span></div>';
+
+    try {
+      const response = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: 'Você é um assistente educativo amigável para crianças e idosos. Responda sempre de forma simples, clara, carinhosa e em português. Use linguagem acessível, evite termos técnicos e seja encorajador. Máximo de 3 parágrafos curtos.',
+          messages: [{ role: 'user', content: text }]
+        })
+      });
+      const data = await response.json();
+      const answer = data.content?.map(b => b.text || '').join('') || 'Desculpe, não consegui responder. Tente novamente!';
+      responseText.innerHTML = answer.replace(/\n/g, '<br>');
+    } catch (e) {
+      responseText.innerHTML = '😅 Ops! Ocorreu um erro. Verifique sua conexão e tente novamente.';
+    }
+
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'Perguntar ✨';
+  }
+
+  // Allow Enter key
+  document.getElementById('chatInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+  // Animate lesson cards on scroll
+  const cards = document.querySelectorAll('.lesson-card, .tip-card, .glossary-card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => {
+    c.style.opacity='0'; c.style.transform='translateY(24px)';
+    c.style.transition='opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(c);
+  });
+</script>
+</body>
+</html>
